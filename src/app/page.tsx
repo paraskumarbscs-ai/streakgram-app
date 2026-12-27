@@ -49,7 +49,9 @@ export default function HomePage() {
     <AppShell>
       <div className="space-y-6">
         {/* Hero / Dashboard Header */}
-        {currentUser ? (
+        {loading ? (
+          <div className="h-56 rounded-2xl bg-[var(--bg-surface)] animate-pulse" />
+        ) : currentUser ? (
           <motion.section
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}

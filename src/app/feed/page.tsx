@@ -13,9 +13,7 @@ const PAGE_SIZE = 5;
 
 export default function FeedPage() {
   const { currentUser, getFeedPosts, loading } = useStreakGram();
-  const [tab, setTab] = useState<"following" | "explore">(
-    currentUser ? "following" : "explore"
-  );
+  const [tab, setTab] = useState<"following" | "explore">("following");
   const [selectedCategory, setSelectedCategory] = useState<
     LearningCategory | "All"
   >("All");

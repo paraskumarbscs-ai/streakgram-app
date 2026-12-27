@@ -1,23 +1,27 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 import { Check, Copy, Gift, Share2, Users } from "lucide-react";
 import { toast } from "sonner";
 import { useStreakGram } from "@/lib/data/provider";
 import { Avatar } from "@/components/ui/Avatar";
 
+const emptySubscribe = () => () => {};
+
 export function ReferralCard({ compact = false }: { compact?: boolean }) {
   const { currentUser, referrals } = useStreakGram();
   const [copied, setCopied] = useState(false);
 
+  const origin = useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.origin,
+    () => process.env.NEXT_PUBLIC_APP_URL || "https://streakgram-app.vercel.app"
+  );
+
   const referralUrl = useMemo(() => {
     const username = currentUser?.username || "learner";
-    const origin =
-      typeof window !== "undefined"
-        ? window.location.origin
-        : process.env.NEXT_PUBLIC_APP_URL || "https://streakgram-app.vercel.app";
     return `${origin}/signup?ref=${encodeURIComponent(username)}`;
-  }, [currentUser?.username]);
+  }, [currentUser?.username, origin]);
 
   const handleCopy = async () => {
     try {

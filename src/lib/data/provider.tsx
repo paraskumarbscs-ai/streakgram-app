@@ -309,6 +309,80 @@ export function StreakGramProvider({
 
   const value = useMemo<StreakGramContextValue>(() => {
     if (env.mode === "demo") {
+      if (!demo.hydrated) {
+        return {
+          mode: "demo",
+          loading: true,
+          configurationError: null,
+          liveError: null,
+          currentUser: null,
+          profiles: [],
+          posts: [],
+          follows: [],
+          dailyActivities: [],
+          userAchievements: [],
+          notifications: [],
+          referrals: [],
+          subscription: null,
+          unreadNotificationsCount: 0,
+          getFeedPosts: () => [],
+          getLeaderboard: () => [],
+          isFollowing: () => false,
+          refresh: async () => {
+            demo.hydrate();
+          },
+          submitCheckIn: async (input) => demo.submitCheckInDemo(input),
+          toggleReaction: async (postId, type) => {
+            demo.toggleReactionDemo(postId, type);
+          },
+          addComment: async (postId, content) =>
+            demo.addCommentDemo(postId, content),
+          editPost: async (postId, updates) =>
+            demo.editPostDemo(postId, updates),
+          deletePost: async (postId) => demo.deletePostDemo(postId),
+          reportPost: async (postId, reason) => {
+            demo.reportPostDemo(postId, reason);
+          },
+          toggleFollow: async (targetUserId) => {
+            demo.toggleFollowDemo(targetUserId);
+          },
+          updateProfile: async (updates) => demo.updateProfileDemo(updates),
+          completeOnboarding: async (updates) =>
+            demo.completeOnboardingDemo(updates),
+          markNotificationRead: async (id) => {
+            demo.markNotificationReadDemo(id);
+          },
+          markAllNotificationsRead: async () => {
+            demo.markAllNotificationsReadDemo();
+          },
+          loginWithPassword: async ({ email }) => demo.loginDemo(email),
+          signUpWithPassword: async ({
+            full_name,
+            username,
+            email,
+            referral_code,
+          }) => {
+            const res = demo.signUpDemo({
+              full_name,
+              username,
+              email,
+              referral_code,
+            });
+            return { ...res, needsEmailVerification: false };
+          },
+          loginWithGoogle: async () => {
+            demo.loginDemo("alex_dev");
+            return { ok: true };
+          },
+          logout: async () => {
+            demo.logoutDemo();
+          },
+          switchDemoUser: (id) => demo.switchDemoUser(id),
+          resetDemoData: () => demo.resetDemo(),
+          activateDemoPro: () => demo.activateProDemo(),
+        };
+      }
+
       const db = demo.db;
       const follows = db.follows;
       const enrichedProfiles = db.profiles.map((p) => ({

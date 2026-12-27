@@ -71,7 +71,7 @@ export function createInitialDemoState(): DemoDatabaseState {
       timezone: "UTC",
       daily_goal_minutes: 45,
       current_streak: 6, // Ready for Day 7 check-in right now!
-      longest_streak: 19,
+      longest_streak: 6,
       total_xp: 965,
       weekly_xp: 285,
       is_pro: false,

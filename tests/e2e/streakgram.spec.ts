@@ -5,8 +5,10 @@ test.describe("StreakGram End-to-End Platform Verification", () => {
     page,
   }) => {
     await page.goto("/");
-    await expect(page.getByText("DEMO MODE")).toBeVisible();
-    await expect(page.getByText("Welcome back, Alex")).toBeVisible();
+    await expect(page.getByText("DEMO MODE").first()).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Welcome back, Alex/i })
+    ).toBeVisible();
 
     // Navigate to Check-In page and submit a daily check-in
     await page.goto("/check-in");
@@ -16,14 +18,20 @@ test.describe("StreakGram End-to-End Platform Verification", () => {
     );
     await page.getByRole("button", { name: /Complete Daily Check-In/i }).click();
 
-    await expect(page.getByText(/7-Day Streak Active!/i)).toBeVisible();
-    await expect(page.getByText(/Check-In Published/i)).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /7-Day Streak Active!/i })
+    ).toBeVisible();
+    await expect(page.getByText("Check-In Published").first()).toBeVisible();
 
     // Reload and verify persistence in Demo Mode localStorage
     await page.goto("/feed");
     await page.reload();
     await expect(
-      page.getByText("Completed Playwright E2E testing and verified UTC streak calculations!")
+      page
+        .getByText(
+          "Completed Playwright E2E testing and verified UTC streak calculations!"
+        )
+        .first()
     ).toBeVisible();
   });
 
@@ -31,49 +39,108 @@ test.describe("StreakGram End-to-End Platform Verification", () => {
     page,
   }) => {
     await page.goto("/feed");
-    await expect(page.getByRole("button", { name: "Following" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Explore" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Following", exact: true }).first()
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Explore", exact: true })
+    ).toBeVisible();
 
-    // Switch to Explore
-    await page.getByRole("button", { name: "Explore" }).click();
-    const firstBoost = page.getByRole("button", { name: /Boost reaction/i }).first();
+    // Switch to Explore and toggle reaction
+    await page.getByRole("button", { name: "Explore", exact: true }).click();
+    const firstBoost = page
+      .getByRole("button", { name: /Boost reaction/i })
+      .first();
     await firstBoost.click();
 
     // Search users
     await page.goto("/search");
     await page.fill('input[placeholder*="Search @username"]', "priya");
-    await expect(page.getByText("Priya Nair")).toBeVisible();
+    await expect(
+      page.locator("main").getByText("Priya Nair").first()
+    ).toBeVisible();
   });
 
   test("Leaderboard, Analytics & AI Coach, Achievements, Pro, Settings, Legal, and 404 render cleanly", async ({
     page,
   }) => {
     await page.goto("/leaderboard");
-    await expect(page.getByText("Weekly Leaderboard")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Friends" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Weekly Leaderboard" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Friends", exact: true })
+    ).toBeVisible();
 
     await page.goto("/analytics");
-    await expect(page.getByText("Progress Analytics & AI Coach")).toBeVisible();
-    await expect(page.getByText("AI Learning Assistant")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Progress Analytics & AI Coach/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "AI Learning Assistant" })
+    ).toBeVisible();
 
     await page.goto("/achievements");
-    await expect(page.getByText("Achievements & Badges")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Achievements & Badges" })
+    ).toBeVisible();
 
     await page.goto("/pro");
-    await expect(page.getByText("$4.99")).toBeVisible();
+    await expect(
+      page.locator("main").getByText("$4.99", { exact: true })
+    ).toBeVisible();
+
+    await page.goto("/notifications");
+    await expect(
+      page.getByRole("heading", { name: "Notifications" })
+    ).toBeVisible();
+
+    await page.goto("/followers");
+    await expect(
+      page.getByRole("heading", { name: "Followers" })
+    ).toBeVisible();
+
+    await page.goto("/following");
+    await expect(
+      page.getByRole("heading", { name: "Following" })
+    ).toBeVisible();
+
+    await page.goto("/settings");
+    await expect(
+      page.getByRole("heading", { name: /Account & Preferences/i })
+    ).toBeVisible();
+
+    await page.goto("/profile/priya_ml");
+    await expect(
+      page.getByRole("heading", { name: "Priya Nair" })
+    ).toBeVisible();
+
+    await page.goto("/explore");
+    await expect(
+      page.getByRole("heading", { name: /Explore Community/i })
+    ).toBeVisible();
 
     await page.goto("/privacy");
-    await expect(page.getByRole("heading", { name: "Privacy Policy" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Privacy Policy" })
+    ).toBeVisible();
 
     await page.goto("/terms");
-    await expect(page.getByRole("heading", { name: "Terms of Service" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Terms of Service" })
+    ).toBeVisible();
 
     await page.goto("/non-existent-route-xyz");
-    await expect(page.getByText("404 — Page Not Found")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /404 — Page Not Found/i })
+    ).toBeVisible();
   });
 
-  test("Signup referral parameter captures referrer cleanly", async ({ page }) => {
+  test("Signup referral parameter captures referrer cleanly", async ({
+    page,
+  }) => {
     await page.goto("/signup?ref=alex_dev");
-    await expect(page.getByText("Invited by @alex_dev")).toBeVisible();
+    await expect(page.getByText(/Invited by/i)).toBeVisible();
+    await expect(page.getByText("@alex_dev")).toBeVisible();
   });
 });

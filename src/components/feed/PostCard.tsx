@@ -193,7 +193,7 @@ export function PostCard({ post }: { post: Post }) {
             <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
               <span>@{author?.username || "learner"}</span>
               <span>·</span>
-              <time dateTime={post.created_at}>
+              <time dateTime={post.created_at} suppressHydrationWarning>
                 {formatRelativeTime(post.created_at)}
               </time>
             </div>

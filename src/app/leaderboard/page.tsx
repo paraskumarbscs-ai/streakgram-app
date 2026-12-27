@@ -102,9 +102,9 @@ export default function LeaderboardPage() {
                   className={cn(
                     "sg-surface rounded-2xl p-5 text-center space-y-3 transition hover:border-[var(--border-strong)]",
                     isFirst &&
-                      "sm:order-2 border-amber-400/50 bg-gradient-to-b from-amber-500/15 to-transparent sg-glow sm:pb-7",
-                    isSecond && "sm:order-1 border-slate-300/30",
-                    entry.rank === 3 && "sm:order-3 border-orange-400/30"
+                      "order-1 sm:order-2 border-amber-400/50 bg-gradient-to-b from-amber-500/15 to-transparent sg-glow sm:pb-7",
+                    isSecond && "order-2 sm:order-1 border-slate-300/30",
+                    entry.rank === 3 && "order-3 sm:order-3 border-orange-400/30"
                   )}
                 >
                   <div className="flex justify-center">
