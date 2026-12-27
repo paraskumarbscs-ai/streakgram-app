@@ -87,7 +87,7 @@ test.describe("StreakGram End-to-End Platform Verification", () => {
 
     await page.goto("/pro");
     await expect(
-      page.locator("main").getByText("$4.99", { exact: true })
+      page.getByRole("main").getByText("$4.99", { exact: true }).first()
     ).toBeVisible();
 
     await page.goto("/notifications");
