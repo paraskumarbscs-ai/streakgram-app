@@ -678,7 +678,16 @@ export function StreakGramProvider({
             redirectTo: `${origin}/auth/callback?next=/onboarding`,
           },
         });
-        if (error) return { ok: false, error: error.message };
+        if (error) {
+          if (error.message.toLowerCase().includes("not enabled")) {
+            return {
+              ok: false,
+              error:
+                "Google OAuth is not yet enabled in Supabase Auth Providers. Use email/password or configure Google OAuth in Supabase.",
+            };
+          }
+          return { ok: false, error: error.message };
+        }
         return { ok: true };
       },
       logout: async () => {

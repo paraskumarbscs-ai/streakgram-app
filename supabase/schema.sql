@@ -558,3 +558,41 @@ CREATE POLICY "Authenticated users upload own folder"
     AND auth.role() = 'authenticated'
     AND (storage.foldername(name))[1] = auth.uid()::TEXT
   );
+
+-- ============================================================================
+-- EXPLICIT ROLE PRIVILEGES (Defense-in-depth alongside RLS)
+-- ============================================================================
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+
+-- Public-read tables (row visibility still governed by RLS policies)
+GRANT SELECT ON
+  public.profiles,
+  public.posts,
+  public.reactions,
+  public.comments,
+  public.follows,
+  public.achievements,
+  public.user_achievements
+TO anon, authenticated;
+
+-- Private owner-only readable tables
+GRANT SELECT ON
+  public.daily_activities,
+  public.xp_transactions,
+  public.notifications,
+  public.referrals,
+  public.subscriptions,
+  public.streak_freezes,
+  public.post_reports
+TO authenticated;
+
+-- Authenticated write privileges (row ownership enforced by RLS + gamification trigger)
+GRANT UPDATE ON public.profiles TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.posts, public.comments TO authenticated;
+GRANT INSERT, DELETE ON public.reactions, public.follows TO authenticated;
+GRANT UPDATE (is_read) ON public.notifications TO authenticated;
+GRANT INSERT ON public.post_reports TO authenticated;
+

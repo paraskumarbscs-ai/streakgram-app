@@ -2,6 +2,9 @@
 
 **Build Consistency. Share Progress. Grow Together.**
 
+- **Live Production App**: [https://streakgram-app.vercel.app](https://streakgram-app.vercel.app)
+- **GitHub Repository**: [https://github.com/paraskumarbscs-ai/streakgram-app](https://github.com/paraskumarbscs-ai/streakgram-app)
+
 StreakGram is a production-ready social learning and productivity platform that combines Duolingo-style daily streaks and XP gamification, Instagram-style progress feeds, GitHub-style 30-day contribution heatmaps, Discord-style community accountability, competitive weekly leaderboards, and AI-powered learning insights.
 
 ---
