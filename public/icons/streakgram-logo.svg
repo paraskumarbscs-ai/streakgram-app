@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="sg-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="55%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="sg-flame" x1="64" y1="24" x2="64" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#fb923c" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#sg-bg)" />
+  <path d="M68 24C68 24 88 45 88 67C88 84 77 98 64 98C51 98 40 86 40 70C40 57 48 47 54 41C54 50 58 54 62 55C60 44 63 32 68 24Z" fill="url(#sg-flame)" />
+  <path d="M64 60C64 60 73 69 73 79C73 86 69 91 64 91C59 91 55 86 55 79C55 72 60 66 64 60Z" fill="#fef08a" />
+</svg>
